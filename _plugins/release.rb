@@ -60,7 +60,9 @@ module Release
         data['series'] = series
         data['snapshot'] = snapshot
         data['baseline'] = baseline
-        data['tarball'] = tarball
+        if not data['tarball'] then
+          data['tarball'] = tarball
+        end
 
         # Merge parent snapshot if draft
         if draft then
